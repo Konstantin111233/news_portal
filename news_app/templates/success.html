@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Новость добавлена{% endblock %}
+
+{% block content %}
+<div class="alert alert-success">
+    <h4>Новость успешно добавлена!</h4>
+    <p>Вы можете вернуться на <a href="{% url 'news_app:home' %}">главную страницу</a>.</p>
+</div>
+{% endblock %}

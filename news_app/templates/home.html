@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Все новости</h1>
+
+{% if news_list %}
+    <div class="list-group">
+        {% for news in news_list %}
+            <a href="{% url 'news_app:news_detail' news.id %}"
+               class="list-group-item list-group-item-action {% if news.date == today %}news-today{% endif %}">
+                <h5>{{ news.title }}</h5>
+                <p class="mb-1">{{ news.summary }}</p>
+                <small>Дата: {{ news.date }}</small>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Новостей пока нет. Добавьте первую!</div>
+{% endif %}
+{% endblock %}
